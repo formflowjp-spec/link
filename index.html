@@ -98,6 +98,10 @@
   }
   .bubble.show{opacity:1;transform:translateY(0) scale(1) rotate(0)}
   .bubble.rare{border-color:#e8a13c;background:#fff8e6;color:#8a5c10}
+  .bubble .fortune-label{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.18em;color:#c98a6b;background:#fdf0e6;border:1.5px dashed #f0c9b8;border-radius:99px;padding:1px 8px;margin-bottom:5px}
+  .bubble.rare .fortune-label{color:#a96f14;background:#fff0d2;border-color:#e8c98a}
+  .bubble .fortune-rank{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:15px}
+  .bubble .fortune-text{display:block}
   .burst{position:absolute;right:0;top:0;width:122px;height:120px;pointer-events:none;z-index:5}
   .burst .bp{position:absolute;left:50%;top:42%;opacity:0;animation:burstfly .95s cubic-bezier(.22,1,.36,1) forwards}
   @keyframes burstfly{
@@ -303,7 +307,7 @@
     </span>
     <p class="intro">大学生しながら個人開発してます！<br>あれこれ自分のアイデアをそのまま形にしてます<br>気になるものからどうぞ！</p>
 
-    <button type="button" class="cat-wrap" id="catBtn" aria-label="猫をタップすると一言出ます">
+    <button type="button" class="cat-wrap" id="catBtn" aria-label="猫をタップすると猫占いが出ます">
       <svg class="cat" viewBox="0 0 120 118" width="100%" aria-hidden="true">
         <defs>
           <pattern id="check" width="14" height="14" patternUnits="userSpaceOnUse">
@@ -346,7 +350,7 @@
         <path d="M39 105 v4 M45 105 v4 M69 105 v4 M75 105 v4" stroke="#e3c491" stroke-width="1.8" stroke-linecap="round"/>
       </svg>
     </button>
-    <span class="cat-hint" aria-hidden="true">タップしてね</span>
+    <span class="cat-hint" aria-hidden="true">猫占い・タップ</span>
     <div class="burst" id="burst" aria-hidden="true"></div>
     <div class="bubble" id="bubble" role="status" aria-live="polite"></div>
   </header>
@@ -458,20 +462,25 @@
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var PAGE_URL = "https://formflowjp-spec.github.io/link/";
 
-  /* ---- cat tap: speech bubble + paw burst ---- */
-  var lines = [
-    "気になるものからどうぞ！",
-    "どれも個人で作って運用してます",
-    "お店のサイトの相談もどうぞ",
-    "保存してあとで見てね",
-    "あれこれ自分のアイデアをそのまま形にしてます",
-    "使ってみて気づいたことがあれば教えてね"
+  /* ---- cat tap: fortune bubble + paw burst ---- */
+  var fortunes = [
+    { rank: "中吉", text: "ラッキーアイテムは肉球スタンプ" },
+    { rank: "小吉", text: "まずは1つ、のぞいてみて" },
+    { rank: "吉", text: "「お店の人へ」ボタンがラッキー" },
+    { rank: "末吉", text: "保存してあとでゆっくり見てね" },
+    { rank: "中吉", text: "気になるものからどうぞ" },
+    { rank: "小吉", text: "暮らしのツールが気になる日かも" },
+    { rank: "吉", text: "猫店長おすすめはお品書きチェック" },
+    { rank: "末吉", text: "あとでまたタップしてみてね" }
   ];
-  var rareLines = ["にゃーん！レアな一言だよ", "今日もちまちま作ってます"];
+  var rareFortunes = [
+    { rank: "大吉！", text: "今日は気になるものからどうぞ🎶" },
+    { rank: "大吉！", text: "猫店長もごきげんです" }
+  ];
   var catBtn = document.getElementById("catBtn");
   var bubble = document.getElementById("bubble");
   var burst = document.getElementById("burst");
-  var lastLine = "", bubbleTimer = null;
+  var lastFortune = "", bubbleTimer = null;
   var pawSVG = '<svg width="22" height="21" viewBox="0 0 40 38" fill="currentColor"><ellipse cx="20" cy="26" rx="10" ry="8"/><ellipse cx="6" cy="16" rx="4.4" ry="6"/><ellipse cx="14" cy="9" rx="4.6" ry="6.4"/><ellipse cx="24" cy="8" rx="4.6" ry="6.4"/><ellipse cx="33" cy="14" rx="4.4" ry="6"/></svg>';
   var pawColors = ["#e07856", "#57b67f", "#e8a13c", "#f5a8c0", "#6d9bd8", "#9478cc"];
 
@@ -497,20 +506,37 @@
   if (catBtn && bubble) {
     catBtn.addEventListener("click", function(){
       var rare = Math.random() < 0.14;
-      var pool = rare ? rareLines : lines;
-      var line = pool[Math.floor(Math.random() * pool.length)];
+      var pool = rare ? rareFortunes : fortunes;
+      var fortune = pool[Math.floor(Math.random() * pool.length)];
+      var key = fortune.rank + fortune.text;
       if (pool.length > 1) {
-        while (line === lastLine) line = pool[Math.floor(Math.random() * pool.length)];
+        while (key === lastFortune) {
+          fortune = pool[Math.floor(Math.random() * pool.length)];
+          key = fortune.rank + fortune.text;
+        }
       }
-      lastLine = line;
-      bubble.textContent = (rare ? "★ " : "") + line;
+      lastFortune = key;
+      bubble.innerHTML = "";
+      var label = document.createElement("span");
+      label.className = "fortune-label";
+      label.textContent = "猫占い";
+      var rank = document.createElement("span");
+      rank.className = "fortune-rank";
+      rank.textContent = (rare ? "★ " : "") + fortune.rank;
+      var text = document.createElement("span");
+      text.className = "fortune-text";
+      text.textContent = fortune.text;
+      bubble.appendChild(label);
+      bubble.appendChild(document.createElement("br"));
+      bubble.appendChild(rank);
+      bubble.appendChild(text);
       bubble.classList.toggle("rare", rare);
       bubble.classList.remove("show");
       void bubble.offsetWidth;
       bubble.classList.add("show");
       pawBurst();
       window.clearTimeout(bubbleTimer);
-      bubbleTimer = window.setTimeout(function(){ bubble.classList.remove("show"); }, 3000);
+      bubbleTimer = window.setTimeout(function(){ bubble.classList.remove("show"); }, 3600);
     });
   }
 
