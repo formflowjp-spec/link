@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="莉久が作っているものまとめ。Form & Flow、トクパス、InvestNote、Kaimemo、TenpoLogへのリンク。" />
+<link rel="icon" href="data:," />
+<title>作っているもの｜まとめリンク</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif;
+    color:#3d4a42;
+    background:
+      radial-gradient(560px 380px at 8% -60px, #d9f2e2 0%, rgba(217,242,226,0) 70%),
+      radial-gradient(520px 360px at 105% 240px, #ffe3d3 0%, rgba(255,227,211,0) 70%),
+      radial-gradient(480px 340px at -10% 68%, #e2ecff 0%, rgba(226,236,255,0) 70%),
+      linear-gradient(180deg,#f4fbf2 0%,#fdf8ec 46%,#fdf3ee 100%);
+    min-height:100vh;
+    overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+  a:focus-visible{outline:3px dashed #e07856;outline-offset:4px;border-radius:18px}
+
+  /* drifting pastel blobs + paw prints */
+  .bg{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;animation:drift 14s ease-in-out infinite alternate}
+  .blob.b1{width:150px;height:150px;background:#bfe8cd;top:70px;left:-60px}
+  .blob.b2{width:110px;height:110px;background:#ffd9c4;top:340px;right:-44px;animation-delay:-5s}
+  .blob.b3{width:90px;height:90px;background:#cfdefc;bottom:120px;left:-34px;animation-delay:-9s}
+  .blob.b4{width:70px;height:70px;background:#f6dfae;bottom:40px;right:6%;animation-delay:-3s}
+  @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(18px,-26px) scale(1.08)}}
+  .paw{position:absolute;color:#a9d8ba;opacity:.5;animation:pawfloat 9s ease-in-out infinite alternate}
+  .paw.p1{top:150px;right:9%;transform:rotate(18deg)}
+  .paw.p2{top:56%;left:4%;color:#f2b79b;animation-delay:-4s;transform:rotate(-16deg)}
+  .paw.p3{bottom:9%;right:14%;color:#b7c9f2;animation-delay:-7s;transform:rotate(24deg)}
+  @keyframes pawfloat{from{margin-top:0}to{margin-top:-16px}}
+
+  .page{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:34px 20px 56px}
+
+  /* ---------- header ---------- */
+  header{text-align:left;position:relative;padding-right:118px;animation:rise .7s cubic-bezier(.22,1,.36,1) both}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.34em;font-size:12px;color:#3f9d6e}
+  .eyebrow::before{content:"";width:26px;height:3px;border-radius:99px;background:repeating-linear-gradient(90deg,#e07856 0 7px,#fff 7px 14px);box-shadow:inset 0 0 0 1px #f0c9b8}
+  h1{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(38px,10.5vw,54px);line-height:1.16;margin:10px 0 6px;color:#2f4638;letter-spacing:.01em}
+  h1 .dot{color:#e07856}
+  .who{display:inline-flex;align-items:center;gap:7px;background:#fff;border:2px solid #d9efdd;color:#4c7a5f;font-weight:800;font-size:13px;padding:5px 13px 5px 9px;border-radius:99px;box-shadow:0 3px 0 #d9efdd}
+  .who svg{color:#e8a13c}
+  .intro{margin:16px -118px 0 0;font-size:15.5px;line-height:1.9;color:#5b6d61;font-weight:500;white-space:nowrap}
+
+  .cat-wrap{position:absolute;right:-6px;top:2px;width:122px;animation:bob 3.6s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1.2deg)}}
+  .cat .tail{transform-origin:88px 96px;animation:wag 2.4s ease-in-out infinite alternate}
+  @keyframes wag{from{transform:rotate(-7deg)}to{transform:rotate(11deg)}}
+  .cat .eye{transform-origin:center;transform-box:fill-box;animation:blink 4.6s infinite}
+  @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+  .cat .ear-l{transform-origin:38px 34px;animation:twitch 5.2s infinite}
+  @keyframes twitch{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(-9deg)}94%{transform:rotate(4deg)}}
+
+  /* ---------- menu panel ---------- */
+  .panel{
+    margin-top:34px;background:rgba(255,253,246,.92);
+    border:2px solid #f0e3c8;border-radius:30px;
+    padding:26px 18px 10px;position:relative;
+    box-shadow:0 18px 40px rgba(120,140,105,.14), inset 0 0 0 6px rgba(255,255,255,.55);
+    animation:rise .7s cubic-bezier(.22,1,.36,1) .12s both;
+  }
+  .panel::before{ /* red-white check ribbon */
+    content:"";position:absolute;top:-2px;left:34px;right:34px;height:12px;border-radius:0 0 8px 8px;
+    background:
+      repeating-linear-gradient(90deg,rgba(224,120,86,.85) 0 12px,rgba(255,255,255,.9) 12px 24px),
+      repeating-linear-gradient(0deg,rgba(224,120,86,.55) 0 6px,rgba(255,255,255,.0) 6px 12px);
+    background-blend-mode:multiply;opacity:.9;
+  }
+  .panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 4px 20px}
+  .menu-label{
+    font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:16px;color:#35755a;letter-spacing:.14em;
+    border:2.5px dashed #7cc79b;border-radius:12px;padding:6px 14px;background:#f2fbf3;transform:rotate(-1.6deg);
+  }
+  .panel-note{font-size:12px;font-weight:700;color:#9aa78f;letter-spacing:.06em;text-align:right;line-height:1.6}
+
+  /* ---------- hanging cards ---------- */
+  .cards{display:flex;flex-direction:column;gap:18px}
+  .card-wrap{animation:rise .75s cubic-bezier(.22,1,.36,1) both}
+  .card-wrap:nth-child(1){animation-delay:.22s}.card-wrap:nth-child(2){animation-delay:.32s}
+  .card-wrap:nth-child(3){animation-delay:.42s}.card-wrap:nth-child(4){animation-delay:.52s}
+  .card-wrap:nth-child(5){animation-delay:.62s}
+  @keyframes rise{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+  .card{display:block;transform-origin:50% -14px;animation:sway 6.5s ease-in-out infinite alternate}
+  .card-wrap:nth-child(2) .card{animation-delay:-2.2s}
+  .card-wrap:nth-child(3) .card{animation-delay:-4.1s}
+  .card-wrap:nth-child(4) .card{animation-delay:-1.3s}
+  .card-wrap:nth-child(5) .card{animation-delay:-3.4s}
+  @keyframes sway{from{transform:rotate(-.55deg)}to{transform:rotate(.55deg)}}
+
+  .card-inner{
+    position:relative;background:#fff;border:2px solid #efe7d6;border-radius:20px;
+    padding:24px 52px 20px 20px;overflow:hidden;
+    box-shadow:0 5px 0 #eee3cb,0 10px 22px rgba(120,130,100,.10);
+    transition:transform .28s cubic-bezier(.34,1.56,.64,1),box-shadow .28s ease,border-color .28s ease;
+  }
+  .card:hover .card-inner,.card:active .card-inner{
+    transform:translateY(-5px) rotate(-.4deg);
+    box-shadow:0 10px 0 #eadfc4,0 20px 34px rgba(120,130,100,.18);
+    border-color:#e5d9bd;
+  }
+  .card:active .card-inner{transform:translateY(-1px) scale(.992)}
+
+  .bar{position:absolute;top:0;left:0;right:0;height:11px;overflow:hidden}
+  .bar::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.85) 50%,transparent 70%);transform:translateX(-110%)}
+  .card:hover .bar::after{animation:shine .8s ease}
+  @keyframes shine{to{transform:translateX(110%)}}
+  .ring{position:absolute;top:3px;left:50%;transform:translateX(-50%);width:17px;height:17px;border-radius:50%;background:#fffdf6;border:3px solid #e3d5b4;box-shadow:inset 0 1px 3px rgba(150,130,90,.35);z-index:2}
+  .c1 .bar{background:linear-gradient(90deg,#8fd8ab,#c4eed2)}
+  .c2 .bar{background:linear-gradient(90deg,#ffc46b,#ffe1a3)}
+  .c3 .bar{background:linear-gradient(90deg,#9cc4f5,#cfe4fd)}
+  .c4 .bar{background:linear-gradient(90deg,#f5a8c0,#ffd3e0)}
+  .c5 .bar{background:linear-gradient(90deg,#c3aef0,#e0d4fb)}
+
+  .card-top{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin-left:44px}
+  .card h2{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:23px;margin:0;color:#2f4638;line-height:1.25}
+  .tag{font-size:11.5px;font-weight:800;letter-spacing:.05em;padding:4px 11px;border-radius:99px;transition:transform .3s cubic-bezier(.34,1.8,.64,1)}
+  .card:hover .tag{transform:scale(1.12) rotate(-2.5deg)}
+  .c1 .tag{background:#dcf4e4;color:#2e7d55}.c2 .tag{background:#fff0d2;color:#a96f14}
+  .c3 .tag{background:#e1eeff;color:#3d6cae}.c4 .tag{background:#ffe4ec;color:#b04a6d}
+  .c5 .tag{background:#ece4ff;color:#6d54a8}
+
+  .card-body{display:flex;gap:14px;margin-top:9px;align-items:flex-start}
+  .num{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:19px;line-height:1.5;min-width:30px;text-align:center}
+  .c1 .num{color:#57b67f}.c2 .num{color:#e8a13c}.c3 .num{color:#6d9bd8}.c4 .num{color:#e07a9c}.c5 .num{color:#9478cc}
+  .desc{margin:0;font-size:14.5px;line-height:1.85;color:#61736a;font-weight:500}
+  .arrow{
+    position:absolute;right:16px;top:50%;transform:translateY(-50%);
+    width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+    background:#f4fbf2;border:2px solid #e2efe0;color:#3f9d6e;
+    transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .25s,color .25s;
+  }
+  .card:hover .arrow{transform:translateY(calc(-50% - 4px)) translateX(4px) rotate(8deg);background:#3f9d6e;color:#fff}
+  .mini-paw{position:absolute;right:14px;bottom:10px;color:#f0e2c8;opacity:.9;transition:transform .35s cubic-bezier(.34,1.8,.64,1),color .3s}
+  .card:hover .mini-paw{transform:rotate(-14deg) scale(1.25);color:#f2b79b}
+
+  /* ---------- SNS ---------- */
+  .sns{margin-top:30px;animation:rise .7s cubic-bezier(.22,1,.36,1) .74s both}
+  .sns h2{font-family:"Zen Maru Gothic",sans-serif;font-size:16px;font-weight:900;color:#4c7a5f;letter-spacing:.12em;margin:0 4px 14px;display:flex;align-items:center;gap:10px}
+  .sns h2::after{content:"";flex:1;border-top:2.5px dashed #cfe6d2}
+  .sns-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .sns-btn{
+    display:flex;flex-direction:column;align-items:center;gap:5px;padding:16px 6px 13px;
+    background:#fff;border:2px solid #efe7d6;border-radius:20px;text-align:center;
+    box-shadow:0 4px 0 #eee3cb;min-height:96px;justify-content:center;
+    transition:transform .28s cubic-bezier(.34,1.56,.64,1),box-shadow .28s ease;
+  }
+  a.sns-btn:hover,a.sns-btn:active{transform:translateY(-4px) rotate(-.8deg);box-shadow:0 8px 0 #eadfc4,0 16px 26px rgba(120,130,100,.16)}
+  .sns-ico{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;color:#fff}
+  .ico-x{background:#3d4a42}.ico-ig{background:linear-gradient(135deg,#f5a8c0,#e07856 55%,#f2c14e)}
+  .ico-tt{background:#e8e2d2;color:#a89a7c}
+  .sns-name{font-weight:800;font-size:14px;color:#2f4638;line-height:1.3}
+  .sns-handle{font-size:11.5px;font-weight:700;color:#93a38f;line-height:1.3;word-break:break-all}
+  .sns-btn.disabled{background:#faf6ea;border-style:dashed;box-shadow:none;cursor:default}
+  .sns-btn.disabled .sns-name{color:#a89a7c}
+  .soon{font-size:10.5px;font-weight:800;background:#f2e8d2;color:#a98a4e;padding:2px 9px;border-radius:99px;letter-spacing:.08em;animation:soonpulse 2.2s ease-in-out infinite}
+  @keyframes soonpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+
+  footer{margin-top:28px;padding:20px 6px 4px;border-top:2.5px dashed #e6dcc2;animation:rise .7s cubic-bezier(.22,1,.36,1) .86s both}
+  footer p{margin:0;font-size:14px;line-height:1.95;color:#71816f;font-weight:500}
+  .mail-btn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:#fff;border:2px solid #d9efdd;color:#2e7d55;font-weight:800;font-size:14px;padding:9px 16px;border-radius:99px;box-shadow:0 3px 0 #d9efdd;transition:transform .28s cubic-bezier(.34,1.56,.64,1),box-shadow .28s ease}
+  .mail-btn svg{color:#e07856;flex:none}
+  .mail-btn:hover,.mail-btn:active{transform:translateY(-3px) rotate(-.6deg);box-shadow:0 6px 0 #cde9d4,0 14px 24px rgba(120,130,100,.16)}
+  .foot-cat{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:12px;font-weight:700;color:#a9b69b;letter-spacing:.08em}
+  .foot-cat svg{color:#e8a13c;animation:wag 2.4s ease-in-out infinite alternate;transform-origin:50% 90%}
+
+  @media (max-width:430px){
+    .page{padding:26px 15px 48px}
+    header{padding-right:94px}
+    h1{font-size:32px;white-space:nowrap}
+    .cat-wrap{width:98px;right:-4px}
+    .intro{margin-right:-94px;font-size:min(14.5px,4vw)}
+    .panel{padding:24px 12px 6px;border-radius:26px}
+    .card-inner{padding:23px 46px 18px 15px}
+    .card h2{font-size:21px}
+    .card-top{margin-left:40px}
+    .desc{font-size:13.8px}
+    .arrow{right:11px;width:31px;height:31px}
+    .sns-row{gap:9px}
+    .sns-handle{font-size:10.5px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+    .card,.cat-wrap,.blob,.paw{animation:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+  <svg class="paw p1" width="34" height="32" viewBox="0 0 40 38" fill="currentColor"><ellipse cx="20" cy="26" rx="10" ry="8"/><ellipse cx="6" cy="16" rx="4.4" ry="6"/><ellipse cx="14" cy="9" rx="4.6" ry="6.4"/><ellipse cx="24" cy="8" rx="4.6" ry="6.4"/><ellipse cx="33" cy="14" rx="4.4" ry="6"/></svg>
+  <svg class="paw p2" width="28" height="26" viewBox="0 0 40 38" fill="currentColor"><ellipse cx="20" cy="26" rx="10" ry="8"/><ellipse cx="6" cy="16" rx="4.4" ry="6"/><ellipse cx="14" cy="9" rx="4.6" ry="6.4"/><ellipse cx="24" cy="8" rx="4.6" ry="6.4"/><ellipse cx="33" cy="14" rx="4.4" ry="6"/></svg>
+  <svg class="paw p3" width="30" height="28" viewBox="0 0 40 38" fill="currentColor"><ellipse cx="20" cy="26" rx="10" ry="8"/><ellipse cx="6" cy="16" rx="4.4" ry="6"/><ellipse cx="14" cy="9" rx="4.6" ry="6.4"/><ellipse cx="24" cy="8" rx="4.6" ry="6.4"/><ellipse cx="33" cy="14" rx="4.4" ry="6"/></svg>
+</div>
+
+<main class="page">
+  <header>
+    <span class="eyebrow">LINKS</span>
+    <h1>作っているもの<span class="dot">。</span></h1>
+    <span class="who">
+      <svg width="15" height="14" viewBox="0 0 40 38" fill="currentColor" aria-hidden="true"><ellipse cx="20" cy="26" rx="10" ry="8"/><ellipse cx="6" cy="16" rx="4.4" ry="6"/><ellipse cx="14" cy="9" rx="4.6" ry="6.4"/><ellipse cx="24" cy="8" rx="4.6" ry="6.4"/><ellipse cx="33" cy="14" rx="4.4" ry="6"/></svg>
+      莉久
+    </span>
+    <p class="intro">大学生しながら個人開発してます！<br>あれこれ自分のアイデアをそのまま形にしてます<br>気になるものからどうぞ！</p>
+
+    <div class="cat-wrap" aria-hidden="true">
+      <svg class="cat" viewBox="0 0 120 118" width="100%" role="img" aria-label="">
+        <defs>
+          <pattern id="check" width="14" height="14" patternUnits="userSpaceOnUse">
+            <rect width="14" height="14" fill="#fff7f0"/>
+            <rect width="7" height="14" fill="#e07856" opacity=".75"/>
+            <rect width="14" height="7" fill="#e07856" opacity=".45"/>
+          </pattern>
+        </defs>
+        <!-- tail -->
+        <path class="tail" d="M88 98 Q112 92 108 66 Q106 54 97 56 Q90 58 93 70 Q96 84 84 88 Z" fill="#f7e3c2" stroke="#e3c491" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M99 62 q6 2 7 8" fill="none" stroke="#e3c491" stroke-width="3" stroke-linecap="round"/>
+        <!-- body -->
+        <ellipse cx="58" cy="94" rx="34" ry="20" fill="#fdf3dd" stroke="#e3c491" stroke-width="2.5"/>
+        <!-- ears -->
+        <g class="ear-l"><path d="M28 40 L24 14 L48 28 Z" fill="#fdf3dd" stroke="#e3c491" stroke-width="2.5" stroke-linejoin="round"/><path d="M31 34 L29 21 L42 29 Z" fill="#f7b8c4"/></g>
+        <path d="M88 40 L92 14 L68 28 Z" fill="#fdf3dd" stroke="#e3c491" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M85 34 L87 21 L74 29 Z" fill="#f7b8c4"/>
+        <!-- head -->
+        <ellipse cx="58" cy="54" rx="36" ry="30" fill="#fdf3dd" stroke="#e3c491" stroke-width="2.5"/>
+        <!-- forehead stripes -->
+        <path d="M48 28 v7 M58 26 v8 M68 28 v7" stroke="#eccf9e" stroke-width="3.4" stroke-linecap="round"/>
+        <!-- cheeks -->
+        <ellipse cx="34" cy="62" rx="7" ry="4.6" fill="#f9c3cd" opacity=".85"/>
+        <ellipse cx="82" cy="62" rx="7" ry="4.6" fill="#f9c3cd" opacity=".85"/>
+        <!-- eyes -->
+        <g class="eye"><ellipse cx="44" cy="54" rx="3.4" ry="4.6" fill="#4a3b2c"/><circle cx="45.2" cy="52.4" r="1.2" fill="#fff"/></g>
+        <g class="eye"><ellipse cx="72" cy="54" rx="3.4" ry="4.6" fill="#4a3b2c"/><circle cx="73.2" cy="52.4" r="1.2" fill="#fff"/></g>
+        <!-- nose & mouth -->
+        <path d="M55 61 h6 l-3 3.6 Z" fill="#e88ca0"/>
+        <path d="M58 64.6 q0 3.4 -4.4 3.4 M58 64.6 q0 3.4 4.4 3.4" fill="none" stroke="#b08968" stroke-width="2" stroke-linecap="round"/>
+        <!-- whiskers -->
+        <path d="M22 58 l-11 -2 M23 65 l-10 3 M94 58 l11 -2 M93 65 l10 3" stroke="#e0c9a2" stroke-width="2" stroke-linecap="round"/>
+        <!-- muffler -->
+        <path d="M28 78 Q58 92 88 78 L90 90 Q58 104 26 90 Z" fill="url(#check)" stroke="#d96f4e" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M74 88 l4 18 q.6 4 -4 4 l-7 -1 q-3.6 -.6 -3 -4.4 L66 90 Z" fill="url(#check)" stroke="#d96f4e" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M66 108 v5 M71 109 v5 M76 108 v5" stroke="#d96f4e" stroke-width="2" stroke-linecap="round"/>
+        <!-- paws -->
+        <ellipse cx="42" cy="108" rx="9" ry="5.6" fill="#fdf3dd" stroke="#e3c491" stroke-width="2.2"/>
+        <ellipse cx="72" cy="108" rx="9" ry="5.6" fill="#fdf3dd" stroke="#e3c491" stroke-width="2.2"/>
+        <path d="M39 105 v4 M45 105 v4 M69 105 v4 M75 105 v4" stroke="#e3c491" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </header>
+
+  <section class="panel" aria-label="作っているもの一覧">
+    <div class="panel-head">
+      <span class="menu-label">お品書き</span>
+      <span class="panel-note">ぜんぶ個人開発<br>タップで開きます</span>
+    </div>
+
+    <div class="cards">
+      <div class="card-wrap"><a class="card c1" href="https://form-flow-studio.formflow-jp.workers.dev/" target="_blank" rel="noopener noreferrer">
+        <div class="card-inner"><div class="bar"></div><div class="ring"></div>
+          <div class="card-top"><h2>Form &amp; Flow</h2><span class="tag">WEB制作</span></div>
+          <div class="card-body"><span class="num">01</span><p class="desc">大学生のWeb制作。ホームページやLPの制作・相談はこちら。</p></div>
+          <span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 L18 6 M9 6 h9 v9"/></svg></span>
+          <svg class="mini-paw" width="20" height="19" viewBox="0 0 40 38" fill="currentColor" aria-hidden="true"><ellipse cx="20" cy="26" rx="10" ry="8"/><ellipse cx="6" cy="16" rx="4.4" ry="6"/><ellipse cx="14" cy="9" rx="4.6" ry="6.4"/><ellipse cx="24" cy="8" rx="4.6" ry="6.4"/><ellipse cx="33" cy="14" rx="4.4" ry="6"/></svg>
+        </div></a></div>
+
+      <div class="card-wrap"><a class="card c2" href="https://tokupass.pages.dev/" target="_blank" rel="noopener noreferrer">
+        <div class="card-inner"><div class="bar"></div><div class="ring"></div>
+          <div class="card-top"><h2>トクパス</h2><span class="tag">節約ツール</span></div>
+          <div class="card-body"><span class="num">02</span><p class="desc">単価くらべ、固定費の棚卸し、新生活の初期費用など。無料・登録不要の暮らしのツール。</p></div>
+          <span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 L18 6 M9 6 h9 v9"/></svg></span>
+          <svg class="mini-paw" width="20" height="19" viewBox="0 0 40 38" fill="currentColor" aria-hidden="true"><ellipse cx="20" cy="26" rx="10" ry="8"/><ellipse cx="6" cy="16" rx="4.4" ry="6"/><ellipse cx="14" cy="9" rx="4.6" ry="6.4"/><ellipse cx="24" cy="8" rx="4.6" ry="6.4"/><ellipse cx="33" cy="14" rx="4.4" ry="6"/></svg>
+        </div></a></div>
+
+      <div class="card-wrap"><a class="card c3" href="https://investnote-byb.pages.dev/" target="_blank" rel="noopener noreferrer">
+        <div class="card-inner"><div class="bar"></div><div class="ring"></div>
+          <div class="card-top"><h2>InvestNote</h2><span class="tag">投資の記録</span></div>
+          <div class="card-body"><span class="num">03</span><p class="desc">買う前に、3分書く。投資の理由と振り返りを残す、初心者向けの学習ノート。</p></div>
+          <span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 L18 6 M9 6 h9 v9"/></svg></span>
+          <svg class="mini-paw" width="20" height="19" viewBox="0 0 40 38" fill="currentColor" aria-hidden="true"><ellipse cx="20" cy="26" rx="10" ry="8"/><ellipse cx="6" cy="16" rx="4.4" ry="6"/><ellipse cx="14" cy="9" rx="4.6" ry="6.4"/><ellipse cx="24" cy="8" rx="4.6" ry="6.4"/><ellipse cx="33" cy="14" rx="4.4" ry="6"/></svg>
+        </div></a></div>
+
+      <div class="card-wrap"><a class="card c4" href="https://kaimemo.ishi96-riku.workers.dev/" target="_blank" rel="noopener noreferrer">
+        <div class="card-inner"><div class="bar"></div><div class="ring"></div>
+          <div class="card-top"><h2>Kaimemo</h2><span class="tag">共有メモ</span></div>
+          <div class="card-body"><span class="num">04</span><p class="desc">買い物・家事・立替精算を、登録不要でパートナーや家族と共有できるメモ。</p></div>
+          <span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 L18 6 M9 6 h9 v9"/></svg></span>
+          <svg class="mini-paw" width="20" height="19" viewBox="0 0 40 38" fill="currentColor" aria-hidden="true"><ellipse cx="20" cy="26" rx="10" ry="8"/><ellipse cx="6" cy="16" rx="4.4" ry="6"/><ellipse cx="14" cy="9" rx="4.6" ry="6.4"/><ellipse cx="24" cy="8" rx="4.6" ry="6.4"/><ellipse cx="33" cy="14" rx="4.4" ry="6"/></svg>
+        </div></a></div>
+
+      <div class="card-wrap"><a class="card c5" href="https://form-flow-studio.formflow-jp.workers.dev/products/tenpolog" target="_blank" rel="noopener noreferrer">
+        <div class="card-inner"><div class="bar"></div><div class="ring"></div>
+          <div class="card-top"><h2>TenpoLog</h2><span class="tag">店舗ツール</span></div>
+          <div class="card-body"><span class="num">05</span><p class="desc">店舗の売上・日報・集計をひとつに。現場のやり方に合わせて育てる、カスタマイズ型の店舗管理。</p></div>
+          <span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 L18 6 M9 6 h9 v9"/></svg></span>
+          <svg class="mini-paw" width="20" height="19" viewBox="0 0 40 38" fill="currentColor" aria-hidden="true"><ellipse cx="20" cy="26" rx="10" ry="8"/><ellipse cx="6" cy="16" rx="4.4" ry="6"/><ellipse cx="14" cy="9" rx="4.6" ry="6.4"/><ellipse cx="24" cy="8" rx="4.6" ry="6.4"/><ellipse cx="33" cy="14" rx="4.4" ry="6"/></svg>
+        </div></a></div>
+    </div>
+  </section>
+
+  <section class="sns" aria-label="SNS">
+    <h2>SNS</h2>
+    <div class="sns-row">
+      <a class="sns-btn" href="https://x.com/formflow_jp" target="_blank" rel="noopener noreferrer" aria-label="X @formflow_jp">
+        <span class="sns-ico ico-x"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.9 3H21l-6.8 7.8L22.2 21h-6.3l-4.9-6.4L5.4 21H2.2l7.3-8.3L2.4 3h6.4l4.4 5.9L17.9 3zm-1.1 16.1h1.7L7.6 4.8H5.8l11 14.3z"/></svg></span>
+        <span class="sns-name">X</span><span class="sns-handle">@formflow_jp</span>
+      </a>
+      <a class="sns-btn" href="https://www.instagram.com/formflow_jp" target="_blank" rel="noopener noreferrer" aria-label="Instagram @formflow_jp">
+        <span class="sns-ico ico-ig"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor" stroke="none"/></svg></span>
+        <span class="sns-name">Instagram</span><span class="sns-handle">@formflow_jp</span>
+      </a>
+      <div class="sns-btn disabled" aria-label="TikTok 作成中">
+        <span class="sns-ico ico-tt"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.2 1.8 3.6 4.1 3.9v3c-1.6 0-3-.5-4.1-1.3v6.6c0 3.4-2.4 5.8-5.7 5.8A5.6 5.6 0 0 1 5.2 15c0-3.2 2.6-5.7 6-5.5v3.1c-1.6-.3-2.9.8-2.9 2.4 0 1.4 1.1 2.5 2.5 2.5 1.5 0 2.7-1.2 2.7-3V3h3.1z"/></svg></span>
+        <span class="sns-name">TikTok</span><span class="soon">作成中</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>どれも個人で作って運用してます。<br>使ってみて気づいたことがあればメールかDMで教えてもらえるとうれしいです。</p>
+    <a class="mail-btn" href="mailto:formflow.jp@gmail.com" aria-label="メールを送る formflow.jp@gmail.com">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+      formflow.jp@gmail.com
+    </a>
+    <div class="foot-cat">
+      <svg width="17" height="16" viewBox="0 0 40 38" fill="currentColor" aria-hidden="true"><ellipse cx="20" cy="26" rx="10" ry="8"/><ellipse cx="6" cy="16" rx="4.4" ry="6"/><ellipse cx="14" cy="9" rx="4.6" ry="6.4"/><ellipse cx="24" cy="8" rx="4.6" ry="6.4"/><ellipse cx="33" cy="14" rx="4.4" ry="6"/></svg>
+      莉久の作っているもの
+    </div>
+  </footer>
+</main>
+</body>
+</html>
