@@ -4,8 +4,25 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<meta name="description" content="莉久が作っているものまとめ。Form & Flow、トクパス、InvestNote、Kaimemo、TenpoLogへのリンク。" />
-<link rel="icon" href="data:," />
+<meta name="description" content="大学生しながら個人開発してます！あれこれ自分のアイデアをそのまま形にしてます。Form &amp; Flow、トクパス、InvestNote、Kaimemo、TenpoLogへのリンクまとめ。" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="作っているもの｜まとめリンク" />
+<meta property="og:title" content="作っているもの｜まとめリンク" />
+<meta property="og:description" content="大学生しながら個人開発してます！あれこれ自分のアイデアをそのまま形にしてます。気になるものからどうぞ！" />
+<meta property="og:url" content="https://formflowjp-spec.github.io/link/" />
+<meta property="og:image" content="https://formflowjp-spec.github.io/link/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="作っているもの。パステルカラーの背景にマフラーを巻いた猫と、Form &amp; Flow・トクパス・InvestNote・Kaimemo・TenpoLogの名前" />
+<meta property="og:locale" content="ja_JP" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="作っているもの｜まとめリンク" />
+<meta name="twitter:description" content="大学生しながら個人開発してます！あれこれ自分のアイデアをそのまま形にしてます。気になるものからどうぞ！" />
+<meta name="twitter:image" content="https://formflowjp-spec.github.io/link/og.png" />
+<meta name="twitter:image:alt" content="作っているもの。パステルカラーの背景にマフラーを巻いた猫" />
+<meta name="theme-color" content="#f4fbf2" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23f2fbf3'/%3E%3Cg fill='%23e07856'%3E%3Cellipse cx='32' cy='42' rx='13' ry='10.5'/%3E%3Cellipse cx='13' cy='29' rx='5.6' ry='7.6'/%3E%3Cellipse cx='24' cy='20' rx='5.8' ry='8'/%3E%3Cellipse cx='38' cy='19' rx='5.8' ry='8'/%3E%3Cellipse cx='50' cy='27' rx='5.6' ry='7.6'/%3E%3C/g%3E%3C/svg%3E" />
+<link rel="apple-touch-icon" href="https://formflowjp-spec.github.io/link/og.png" />
 <title>作っているもの｜まとめリンク</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,7 +44,8 @@
     padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
   }
   a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
-  a:focus-visible{outline:3px dashed #e07856;outline-offset:4px;border-radius:18px}
+  a:focus-visible,button:focus-visible{outline:3px dashed #e07856;outline-offset:4px;border-radius:18px}
+  button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 
   /* drifting pastel blobs + paw prints */
   .bg{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
@@ -42,6 +60,10 @@
   .paw.p2{top:56%;left:4%;color:#f2b79b;animation-delay:-4s;transform:rotate(-16deg)}
   .paw.p3{bottom:9%;right:14%;color:#b7c9f2;animation-delay:-7s;transform:rotate(24deg)}
   @keyframes pawfloat{from{margin-top:0}to{margin-top:-16px}}
+  .paw.p4{top:34%;right:3%;color:#e8c98a;opacity:.42;animation:pawdrift 16s ease-in-out infinite alternate}
+  .paw.p5{top:78%;left:2%;color:#a9d8ba;opacity:.4;animation:pawdrift2 19s ease-in-out infinite alternate}
+  @keyframes pawdrift{from{transform:translate(0,0) rotate(12deg)}to{transform:translate(-26px,34px) rotate(-8deg)}}
+  @keyframes pawdrift2{from{transform:translate(0,0) rotate(-14deg)}to{transform:translate(30px,-30px) rotate(10deg)}}
 
   .page{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:34px 20px 56px}
 
@@ -63,6 +85,42 @@
   @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
   .cat .ear-l{transform-origin:38px 34px;animation:twitch 5.2s infinite}
   @keyframes twitch{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(-9deg)}94%{transform:rotate(4deg)}}
+  button.cat-wrap{background:none;border:0;padding:0;display:block}
+  button.cat-wrap:active{scale:.96}
+  .cat-hint{position:absolute;right:2px;top:118px;font-size:10.5px;font-weight:800;color:#b39a72;letter-spacing:.08em;pointer-events:none;animation:hintbob 2.6s ease-in-out infinite}
+  @keyframes hintbob{0%,100%{transform:translateY(0);opacity:.75}50%{transform:translateY(-3px);opacity:1}}
+  .bubble{
+    position:absolute;right:-2px;top:122px;z-index:6;max-width:224px;pointer-events:none;
+    background:#fff;border:2.5px solid #f0c9b8;color:#5b4632;font-weight:800;font-size:13.5px;line-height:1.65;
+    padding:10px 14px;border-radius:16px 16px 4px 16px;box-shadow:0 8px 20px rgba(150,110,80,.18);
+    opacity:0;transform:translateY(8px) scale(.92) rotate(1.5deg);transform-origin:88% 0;
+    transition:opacity .28s ease,transform .34s cubic-bezier(.34,1.56,.64,1);
+  }
+  .bubble.show{opacity:1;transform:translateY(0) scale(1) rotate(0)}
+  .bubble.rare{border-color:#e8a13c;background:#fff8e6;color:#8a5c10}
+  .burst{position:absolute;right:0;top:0;width:122px;height:120px;pointer-events:none;z-index:5}
+  .burst .bp{position:absolute;left:50%;top:42%;opacity:0;animation:burstfly .95s cubic-bezier(.22,1,.36,1) forwards}
+  @keyframes burstfly{
+    0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(0deg)}
+    18%{opacity:1}
+    100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.15) rotate(var(--rot))}
+  }
+
+  /* ---------- purpose shortcuts ---------- */
+  .shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px;animation:rise .7s cubic-bezier(.22,1,.36,1) .08s both}
+  .shortcut{
+    display:flex;align-items:center;gap:11px;text-align:left;padding:13px 15px;
+    background:rgba(255,255,255,.88);border:2px dashed #bfe3cb;border-radius:20px;color:#2f4638;
+    box-shadow:0 4px 0 #d9efdd;transition:transform .28s cubic-bezier(.34,1.56,.64,1),box-shadow .28s ease,border-color .25s;
+  }
+  .shortcut:hover,.shortcut:active{transform:translateY(-3px) rotate(-.5deg);box-shadow:0 7px 0 #cde9d4,0 14px 24px rgba(120,130,100,.15);border-color:#7cc79b}
+  .shortcut .s-ico{flex:none;width:38px;height:38px;border-radius:13px;display:grid;place-items:center;color:#fff}
+  .shortcut.shop .s-ico{background:linear-gradient(135deg,#57b67f,#3f9d6e)}
+  .shortcut.life{border-color:#f2d7b8;box-shadow:0 4px 0 #f6e3c8}
+  .shortcut.life:hover,.shortcut.life:active{box-shadow:0 7px 0 #f0d9b4,0 14px 24px rgba(150,120,80,.16);border-color:#e8a13c}
+  .shortcut.life .s-ico{background:linear-gradient(135deg,#f2b04e,#e07856)}
+  .shortcut b{display:block;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:15.5px;line-height:1.3}
+  .shortcut small{display:block;font-size:11px;font-weight:700;color:#93a38f;line-height:1.45;margin-top:2px}
 
   /* ---------- menu panel ---------- */
   .panel{
@@ -105,14 +163,22 @@
     position:relative;background:#fff;border:2px solid #efe7d6;border-radius:20px;
     padding:24px 52px 20px 20px;overflow:hidden;
     box-shadow:0 5px 0 #eee3cb,0 10px 22px rgba(120,130,100,.10);
-    transition:transform .28s cubic-bezier(.34,1.56,.64,1),box-shadow .28s ease,border-color .28s ease;
+    transform:perspective(720px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+    transition:transform .22s ease-out,box-shadow .28s ease,border-color .28s ease;
   }
   .card:hover .card-inner,.card:active .card-inner{
-    transform:translateY(-5px) rotate(-.4deg);
+    transform:perspective(720px) translateY(-5px) rotate(-.4deg) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
     box-shadow:0 10px 0 #eadfc4,0 20px 34px rgba(120,130,100,.18);
     border-color:#e5d9bd;
   }
-  .card:active .card-inner{transform:translateY(-1px) scale(.992)}
+  .card:active .card-inner{transform:perspective(720px) translateY(-1px) scale(.992) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+  .card-wrap{scroll-margin-top:20px}
+  .card-wrap.hl .card-inner{animation:hlpulse 1.7s ease-in-out;border-color:#e8a13c}
+  @keyframes hlpulse{
+    0%,100%{box-shadow:0 5px 0 #eee3cb,0 10px 22px rgba(120,130,100,.10)}
+    18%,55%{box-shadow:0 0 0 4px rgba(224,120,86,.55),0 0 34px rgba(232,161,60,.65),0 14px 30px rgba(150,120,80,.22)}
+    36%,78%{box-shadow:0 0 0 3px rgba(87,182,127,.5),0 0 24px rgba(87,182,127,.5),0 12px 26px rgba(120,130,100,.18)}
+  }
 
   .bar{position:absolute;top:0;left:0;right:0;height:11px;overflow:hidden}
   .bar::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.85) 50%,transparent 70%);transform:translateX(-110%)}
@@ -174,8 +240,18 @@
   .mail-btn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:#fff;border:2px solid #d9efdd;color:#2e7d55;font-weight:800;font-size:14px;padding:9px 16px;border-radius:99px;box-shadow:0 3px 0 #d9efdd;transition:transform .28s cubic-bezier(.34,1.56,.64,1),box-shadow .28s ease}
   .mail-btn svg{color:#e07856;flex:none}
   .mail-btn:hover,.mail-btn:active{transform:translateY(-3px) rotate(-.6deg);box-shadow:0 6px 0 #cde9d4,0 14px 24px rgba(120,130,100,.16)}
-  .foot-cat{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:12px;font-weight:700;color:#a9b69b;letter-spacing:.08em}
+  .foot-cat{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:22px;font-size:13px;font-weight:700;color:#a9b69b;letter-spacing:.06em;text-align:center}
   .foot-cat svg{color:#e8a13c;animation:wag 2.4s ease-in-out infinite alternate;transform-origin:50% 90%}
+
+  .share-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+  .share-btn{display:inline-flex;align-items:center;gap:8px;background:#3f9d6e;border:2px solid #3f9d6e;color:#fff;font-weight:800;font-size:14px;padding:9px 17px;border-radius:99px;box-shadow:0 3px 0 #2e7d55;transition:transform .28s cubic-bezier(.34,1.56,.64,1),box-shadow .28s ease,background .25s}
+  .share-btn.alt{background:#fff;color:#2e7d55;border-color:#d9efdd;box-shadow:0 3px 0 #d9efdd}
+  .share-btn svg{flex:none}
+  .share-btn:hover,.share-btn:active{transform:translateY(-3px) rotate(-.6deg);box-shadow:0 6px 0 #2e7d55,0 14px 24px rgba(90,140,105,.22)}
+  .share-btn.alt:hover,.share-btn.alt:active{box-shadow:0 6px 0 #cde9d4,0 14px 24px rgba(120,130,100,.16)}
+  .share-btn.done{background:#e07856;border-color:#e07856;box-shadow:0 3px 0 #c25f3f}
+  .share-msg{font-size:12.5px;font-weight:800;color:#3f9d6e;opacity:0;transform:translateY(3px);transition:opacity .3s ease,transform .3s ease}
+  .share-msg.show{opacity:1;transform:translateY(0)}
 
   @media (max-width:430px){
     .page{padding:26px 15px 48px}
@@ -191,10 +267,19 @@
     .arrow{right:11px;width:31px;height:31px}
     .sns-row{gap:9px}
     .sns-handle{font-size:10.5px}
+    .cat-hint{top:96px}
+    .bubble{top:100px;max-width:200px;font-size:13px}
+    .burst{width:98px;height:96px}
+    .shortcut{padding:11px 12px;gap:9px}
+    .shortcut b{font-size:14.5px}
+    .shortcut small{font-size:10.5px}
+    .shortcut .s-ico{width:34px;height:34px;border-radius:11px}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
-    .card,.cat-wrap,.blob,.paw{animation:none!important}
+    .card,.cat-wrap,.blob,.paw,.cat-hint{animation:none!important}
+    .card-wrap.hl .card-inner{animation:none!important;box-shadow:0 0 0 4px rgba(224,120,86,.6)!important}
+    .burst{display:none!important}
   }
 </style>
 </head>
@@ -204,6 +289,8 @@
   <svg class="paw p1" width="34" height="32" viewBox="0 0 40 38" fill="currentColor"><ellipse cx="20" cy="26" rx="10" ry="8"/><ellipse cx="6" cy="16" rx="4.4" ry="6"/><ellipse cx="14" cy="9" rx="4.6" ry="6.4"/><ellipse cx="24" cy="8" rx="4.6" ry="6.4"/><ellipse cx="33" cy="14" rx="4.4" ry="6"/></svg>
   <svg class="paw p2" width="28" height="26" viewBox="0 0 40 38" fill="currentColor"><ellipse cx="20" cy="26" rx="10" ry="8"/><ellipse cx="6" cy="16" rx="4.4" ry="6"/><ellipse cx="14" cy="9" rx="4.6" ry="6.4"/><ellipse cx="24" cy="8" rx="4.6" ry="6.4"/><ellipse cx="33" cy="14" rx="4.4" ry="6"/></svg>
   <svg class="paw p3" width="30" height="28" viewBox="0 0 40 38" fill="currentColor"><ellipse cx="20" cy="26" rx="10" ry="8"/><ellipse cx="6" cy="16" rx="4.4" ry="6"/><ellipse cx="14" cy="9" rx="4.6" ry="6.4"/><ellipse cx="24" cy="8" rx="4.6" ry="6.4"/><ellipse cx="33" cy="14" rx="4.4" ry="6"/></svg>
+  <svg class="paw p4" width="24" height="23" viewBox="0 0 40 38" fill="currentColor"><ellipse cx="20" cy="26" rx="10" ry="8"/><ellipse cx="6" cy="16" rx="4.4" ry="6"/><ellipse cx="14" cy="9" rx="4.6" ry="6.4"/><ellipse cx="24" cy="8" rx="4.6" ry="6.4"/><ellipse cx="33" cy="14" rx="4.4" ry="6"/></svg>
+  <svg class="paw p5" width="26" height="25" viewBox="0 0 40 38" fill="currentColor"><ellipse cx="20" cy="26" rx="10" ry="8"/><ellipse cx="6" cy="16" rx="4.4" ry="6"/><ellipse cx="14" cy="9" rx="4.6" ry="6.4"/><ellipse cx="24" cy="8" rx="4.6" ry="6.4"/><ellipse cx="33" cy="14" rx="4.4" ry="6"/></svg>
 </div>
 
 <main class="page">
@@ -216,8 +303,8 @@
     </span>
     <p class="intro">大学生しながら個人開発してます！<br>あれこれ自分のアイデアをそのまま形にしてます<br>気になるものからどうぞ！</p>
 
-    <div class="cat-wrap" aria-hidden="true">
-      <svg class="cat" viewBox="0 0 120 118" width="100%" role="img" aria-label="">
+    <button type="button" class="cat-wrap" id="catBtn" aria-label="猫をタップすると一言出ます">
+      <svg class="cat" viewBox="0 0 120 118" width="100%" aria-hidden="true">
         <defs>
           <pattern id="check" width="14" height="14" patternUnits="userSpaceOnUse">
             <rect width="14" height="14" fill="#fff7f0"/>
@@ -258,8 +345,22 @@
         <ellipse cx="72" cy="108" rx="9" ry="5.6" fill="#fdf3dd" stroke="#e3c491" stroke-width="2.2"/>
         <path d="M39 105 v4 M45 105 v4 M69 105 v4 M75 105 v4" stroke="#e3c491" stroke-width="1.8" stroke-linecap="round"/>
       </svg>
-    </div>
+    </button>
+    <span class="cat-hint" aria-hidden="true">タップしてね</span>
+    <div class="burst" id="burst" aria-hidden="true"></div>
+    <div class="bubble" id="bubble" role="status" aria-live="polite"></div>
   </header>
+
+  <nav class="shortcuts" aria-label="目的別の入口">
+    <button type="button" class="shortcut shop" data-group="shop">
+      <span class="s-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 5.4 4h13.2L20 10.5"/><path d="M4 10.5a2.6 2.6 0 0 0 5.2 0 2.6 2.6 0 0 0 5.3 0 2.6 2.6 0 0 0 5.5 0"/><path d="M5.5 13.5V20h13v-6.5"/><path d="M9.5 20v-4.5h5V20"/></svg></span>
+      <span><b>お店の人へ</b><small>Form &amp; Flow・TenpoLog</small></span>
+    </button>
+    <button type="button" class="shortcut life" data-group="life">
+      <span class="s-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 9.8V20h12V9.8"/><path d="M12 17.2s-2.6-1.6-2.6-3.4a1.5 1.5 0 0 1 2.6-1 1.5 1.5 0 0 1 2.6 1c0 1.8-2.6 3.4-2.6 3.4z"/></svg></span>
+      <span><b>暮らしのツール</b><small>トクパス・InvestNote・Kaimemo</small></span>
+    </button>
+  </nav>
 
   <section class="panel" aria-label="作っているもの一覧">
     <div class="panel-head">
@@ -268,7 +369,7 @@
     </div>
 
     <div class="cards">
-      <div class="card-wrap"><a class="card c1" href="https://form-flow-studio.formflow-jp.workers.dev/" target="_blank" rel="noopener noreferrer">
+      <div class="card-wrap" id="card-formflow" data-group="shop"><a class="card c1" href="https://form-flow-studio.formflow-jp.workers.dev/" target="_blank" rel="noopener noreferrer">
         <div class="card-inner"><div class="bar"></div><div class="ring"></div>
           <div class="card-top"><h2>Form &amp; Flow</h2><span class="tag">WEB制作</span></div>
           <div class="card-body"><span class="num">01</span><p class="desc">大学生のWeb制作。ホームページやLPの制作・相談はこちら。</p></div>
@@ -276,7 +377,7 @@
           <svg class="mini-paw" width="20" height="19" viewBox="0 0 40 38" fill="currentColor" aria-hidden="true"><ellipse cx="20" cy="26" rx="10" ry="8"/><ellipse cx="6" cy="16" rx="4.4" ry="6"/><ellipse cx="14" cy="9" rx="4.6" ry="6.4"/><ellipse cx="24" cy="8" rx="4.6" ry="6.4"/><ellipse cx="33" cy="14" rx="4.4" ry="6"/></svg>
         </div></a></div>
 
-      <div class="card-wrap"><a class="card c2" href="https://tokupass.pages.dev/" target="_blank" rel="noopener noreferrer">
+      <div class="card-wrap" id="card-tokupass" data-group="life"><a class="card c2" href="https://tokupass.pages.dev/" target="_blank" rel="noopener noreferrer">
         <div class="card-inner"><div class="bar"></div><div class="ring"></div>
           <div class="card-top"><h2>トクパス</h2><span class="tag">節約ツール</span></div>
           <div class="card-body"><span class="num">02</span><p class="desc">単価くらべ、固定費の棚卸し、新生活の初期費用など。無料・登録不要の暮らしのツール。</p></div>
@@ -284,7 +385,7 @@
           <svg class="mini-paw" width="20" height="19" viewBox="0 0 40 38" fill="currentColor" aria-hidden="true"><ellipse cx="20" cy="26" rx="10" ry="8"/><ellipse cx="6" cy="16" rx="4.4" ry="6"/><ellipse cx="14" cy="9" rx="4.6" ry="6.4"/><ellipse cx="24" cy="8" rx="4.6" ry="6.4"/><ellipse cx="33" cy="14" rx="4.4" ry="6"/></svg>
         </div></a></div>
 
-      <div class="card-wrap"><a class="card c3" href="https://investnote-byb.pages.dev/" target="_blank" rel="noopener noreferrer">
+      <div class="card-wrap" id="card-investnote" data-group="life"><a class="card c3" href="https://investnote-byb.pages.dev/" target="_blank" rel="noopener noreferrer">
         <div class="card-inner"><div class="bar"></div><div class="ring"></div>
           <div class="card-top"><h2>InvestNote</h2><span class="tag">投資の記録</span></div>
           <div class="card-body"><span class="num">03</span><p class="desc">買う前に、3分書く。投資の理由と振り返りを残す、初心者向けの学習ノート。</p></div>
@@ -292,7 +393,7 @@
           <svg class="mini-paw" width="20" height="19" viewBox="0 0 40 38" fill="currentColor" aria-hidden="true"><ellipse cx="20" cy="26" rx="10" ry="8"/><ellipse cx="6" cy="16" rx="4.4" ry="6"/><ellipse cx="14" cy="9" rx="4.6" ry="6.4"/><ellipse cx="24" cy="8" rx="4.6" ry="6.4"/><ellipse cx="33" cy="14" rx="4.4" ry="6"/></svg>
         </div></a></div>
 
-      <div class="card-wrap"><a class="card c4" href="https://kaimemo.ishi96-riku.workers.dev/" target="_blank" rel="noopener noreferrer">
+      <div class="card-wrap" id="card-kaimemo" data-group="life"><a class="card c4" href="https://kaimemo.ishi96-riku.workers.dev/" target="_blank" rel="noopener noreferrer">
         <div class="card-inner"><div class="bar"></div><div class="ring"></div>
           <div class="card-top"><h2>Kaimemo</h2><span class="tag">共有メモ</span></div>
           <div class="card-body"><span class="num">04</span><p class="desc">買い物・家事・立替精算を、登録不要でパートナーや家族と共有できるメモ。</p></div>
@@ -300,7 +401,7 @@
           <svg class="mini-paw" width="20" height="19" viewBox="0 0 40 38" fill="currentColor" aria-hidden="true"><ellipse cx="20" cy="26" rx="10" ry="8"/><ellipse cx="6" cy="16" rx="4.4" ry="6"/><ellipse cx="14" cy="9" rx="4.6" ry="6.4"/><ellipse cx="24" cy="8" rx="4.6" ry="6.4"/><ellipse cx="33" cy="14" rx="4.4" ry="6"/></svg>
         </div></a></div>
 
-      <div class="card-wrap"><a class="card c5" href="https://form-flow-studio.formflow-jp.workers.dev/products/tenpolog" target="_blank" rel="noopener noreferrer">
+      <div class="card-wrap" id="card-tenpolog" data-group="shop"><a class="card c5" href="https://form-flow-studio.formflow-jp.workers.dev/products/tenpolog" target="_blank" rel="noopener noreferrer">
         <div class="card-inner"><div class="bar"></div><div class="ring"></div>
           <div class="card-top"><h2>TenpoLog</h2><span class="tag">店舗ツール</span></div>
           <div class="card-body"><span class="num">05</span><p class="desc">店舗の売上・日報・集計をひとつに。現場のやり方に合わせて育てる、カスタマイズ型の店舗管理。</p></div>
@@ -334,11 +435,205 @@
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
       formflow.jp@gmail.com
     </a>
+    <div class="share-row">
+      <button type="button" class="share-btn" id="shareBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.3 10.8 15.2 6.7M8.3 13.2l6.9 4.1"/></svg>
+        シェアする
+      </button>
+      <button type="button" class="share-btn alt" id="copyBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5.5 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v.5"/></svg>
+        <span id="copyLabel">URLをコピー</span>
+      </button>
+      <span class="share-msg" id="shareMsg" role="status" aria-live="polite"></span>
+    </div>
     <div class="foot-cat">
       <svg width="17" height="16" viewBox="0 0 40 38" fill="currentColor" aria-hidden="true"><ellipse cx="20" cy="26" rx="10" ry="8"/><ellipse cx="6" cy="16" rx="4.4" ry="6"/><ellipse cx="14" cy="9" rx="4.6" ry="6.4"/><ellipse cx="24" cy="8" rx="4.6" ry="6.4"/><ellipse cx="33" cy="14" rx="4.4" ry="6"/></svg>
-      莉久の作っているもの
+      お気軽にお問い合わせください🎶
     </div>
   </footer>
 </main>
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var PAGE_URL = "https://formflowjp-spec.github.io/link/";
+
+  /* ---- cat tap: speech bubble + paw burst ---- */
+  var lines = [
+    "気になるものからどうぞ！",
+    "どれも個人で作って運用してます",
+    "お店のサイトの相談もどうぞ",
+    "保存してあとで見てね",
+    "あれこれ自分のアイデアをそのまま形にしてます",
+    "使ってみて気づいたことがあれば教えてね"
+  ];
+  var rareLines = ["にゃーん！レアな一言だよ", "今日もちまちま作ってます"];
+  var catBtn = document.getElementById("catBtn");
+  var bubble = document.getElementById("bubble");
+  var burst = document.getElementById("burst");
+  var lastLine = "", bubbleTimer = null;
+  var pawSVG = '<svg width="22" height="21" viewBox="0 0 40 38" fill="currentColor"><ellipse cx="20" cy="26" rx="10" ry="8"/><ellipse cx="6" cy="16" rx="4.4" ry="6"/><ellipse cx="14" cy="9" rx="4.6" ry="6.4"/><ellipse cx="24" cy="8" rx="4.6" ry="6.4"/><ellipse cx="33" cy="14" rx="4.4" ry="6"/></svg>';
+  var pawColors = ["#e07856", "#57b67f", "#e8a13c", "#f5a8c0", "#6d9bd8", "#9478cc"];
+
+  function pawBurst(){
+    if (reduced || !burst) return;
+    burst.innerHTML = "";
+    for (var i = 0; i < 8; i++) {
+      var el = document.createElement("span");
+      el.className = "bp";
+      el.innerHTML = pawSVG;
+      var ang = (Math.PI * 2 * i) / 8 + (Math.random() - 0.5) * 0.7;
+      var dist = 52 + Math.random() * 42;
+      el.style.setProperty("--dx", Math.round(Math.cos(ang) * dist) + "px");
+      el.style.setProperty("--dy", Math.round(Math.sin(ang) * dist - 14) + "px");
+      el.style.setProperty("--rot", Math.round((Math.random() - 0.5) * 130) + "deg");
+      el.style.color = pawColors[i % pawColors.length];
+      el.style.animationDelay = (i * 28) + "ms";
+      burst.appendChild(el);
+    }
+    window.setTimeout(function(){ burst.innerHTML = ""; }, 1300);
+  }
+
+  if (catBtn && bubble) {
+    catBtn.addEventListener("click", function(){
+      var rare = Math.random() < 0.14;
+      var pool = rare ? rareLines : lines;
+      var line = pool[Math.floor(Math.random() * pool.length)];
+      if (pool.length > 1) {
+        while (line === lastLine) line = pool[Math.floor(Math.random() * pool.length)];
+      }
+      lastLine = line;
+      bubble.textContent = (rare ? "★ " : "") + line;
+      bubble.classList.toggle("rare", rare);
+      bubble.classList.remove("show");
+      void bubble.offsetWidth;
+      bubble.classList.add("show");
+      pawBurst();
+      window.clearTimeout(bubbleTimer);
+      bubbleTimer = window.setTimeout(function(){ bubble.classList.remove("show"); }, 3000);
+    });
+  }
+
+  /* ---- purpose shortcuts: scroll + highlight ---- */
+  var shortcutBtns = document.querySelectorAll(".shortcut");
+  Array.prototype.forEach.call(shortcutBtns, function(btn){
+    btn.addEventListener("click", function(){
+      var group = btn.getAttribute("data-group");
+      var targets = document.querySelectorAll('.card-wrap[data-group="' + group + '"]');
+      if (!targets.length) return;
+      targets[0].scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+      Array.prototype.forEach.call(targets, function(t, idx){
+        window.setTimeout(function(){
+          t.classList.remove("hl");
+          void t.offsetWidth;
+          t.classList.add("hl");
+          window.setTimeout(function(){ t.classList.remove("hl"); }, 1900);
+        }, reduced ? 0 : 260 + idx * 160);
+      });
+    });
+  });
+
+  /* ---- share / copy ---- */
+  var copyBtn = document.getElementById("copyBtn");
+  var copyLabel = document.getElementById("copyLabel");
+  var shareBtn = document.getElementById("shareBtn");
+  var shareMsg = document.getElementById("shareMsg");
+  var msgTimer = null;
+
+  function showMsg(text){
+    if (!shareMsg) return;
+    shareMsg.textContent = text;
+    shareMsg.classList.add("show");
+    window.clearTimeout(msgTimer);
+    msgTimer = window.setTimeout(function(){ shareMsg.classList.remove("show"); }, 2600);
+  }
+
+  function copyURL(done){
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = PAGE_URL;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(PAGE_URL).then(function(){ done(true); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function copiedFeedback(){
+    if (copyLabel) copyLabel.textContent = "コピーしました！";
+    if (copyBtn) copyBtn.classList.add("done");
+    showMsg("URLをコピーしました");
+    window.setTimeout(function(){
+      if (copyLabel) copyLabel.textContent = "URLをコピー";
+      if (copyBtn) copyBtn.classList.remove("done");
+    }, 2400);
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function(){
+      copyURL(function(ok){
+        if (ok) copiedFeedback();
+        else showMsg(PAGE_URL);
+      });
+    });
+  }
+
+  if (shareBtn) {
+    shareBtn.addEventListener("click", function(){
+      var data = {
+        title: "作っているもの｜まとめリンク",
+        text: "大学生しながら個人開発してます！気になるものからどうぞ！",
+        url: PAGE_URL
+      };
+      if (navigator.share) {
+        navigator.share(data).catch(function(err){
+          if (err && err.name === "AbortError") return;
+          copyURL(function(ok){ if (ok) copiedFeedback(); else showMsg(PAGE_URL); });
+        });
+      } else {
+        copyURL(function(ok){ if (ok) copiedFeedback(); else showMsg(PAGE_URL); });
+      }
+    });
+  }
+
+  /* ---- gentle card tilt ---- */
+  if (!reduced) {
+    var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    var cards = document.querySelectorAll(".card");
+    Array.prototype.forEach.call(cards, function(card){
+      var inner = card.querySelector(".card-inner");
+      if (!inner) return;
+      function tilt(e, max){
+        var r = card.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - 0.5;
+        var py = (e.clientY - r.top) / r.height - 0.5;
+        inner.style.setProperty("--ry", (px * max * 2).toFixed(2) + "deg");
+        inner.style.setProperty("--rx", (-py * max * 2).toFixed(2) + "deg");
+      }
+      function reset(){
+        inner.style.setProperty("--rx", "0deg");
+        inner.style.setProperty("--ry", "0deg");
+      }
+      if (fine) {
+        card.addEventListener("pointermove", function(e){ tilt(e, 2.4); });
+        card.addEventListener("pointerleave", reset);
+      }
+      card.addEventListener("pointerdown", function(e){ tilt(e, 1.4); });
+      card.addEventListener("pointerup", reset);
+      card.addEventListener("pointercancel", reset);
+    });
+  }
+})();
+</script>
 </body>
 </html>
