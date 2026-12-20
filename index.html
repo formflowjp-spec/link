@@ -68,7 +68,7 @@
   .page{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:34px 20px 40px}
 
   /* ---------- header ---------- */
-  header{text-align:left;position:relative;padding-right:118px;animation:rise .7s cubic-bezier(.22,1,.36,1) both}
+  header{text-align:left;position:relative;z-index:7;padding-right:118px;animation:rise .7s cubic-bezier(.22,1,.36,1) both}
   .eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.34em;font-size:12px;color:#3f9d6e}
   .eyebrow::before{content:"";width:26px;height:3px;border-radius:99px;background:repeating-linear-gradient(90deg,#e07856 0 7px,#fff 7px 14px);box-shadow:inset 0 0 0 1px #f0c9b8}
   h1{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(38px,10.5vw,54px);line-height:1.16;margin:10px 0 6px;color:#2f4638;letter-spacing:.01em}
@@ -276,7 +276,7 @@
     .sns-row{gap:9px}
     .sns-handle{font-size:10.5px}
     .cat-hint{top:96px}
-    .bubble{top:100px;max-width:200px;font-size:13px}
+    .bubble{top:100px;max-width:calc(100vw - 30px);font-size:13px}
     .burst{width:98px;height:96px}
     .shortcut{padding:11px 12px;gap:9px}
     .shortcut b{font-size:14.5px}
@@ -306,14 +306,22 @@
     animation:rareGlow 1.6s ease-in-out infinite alternate;
   }
   @keyframes rareGlow{from{box-shadow:0 0 0 3px rgba(242,193,78,.30),0 12px 28px rgba(200,150,50,.28)}to{box-shadow:0 0 0 6px rgba(242,193,78,.45),0 16px 38px rgba(200,150,50,.42)}}
-  .fortune-copy{
-    pointer-events:auto;display:inline-flex;align-items:center;gap:6px;margin-top:9px;
-    background:#e8a13c;border:2px solid #d18f24;color:#fff;font-weight:800;font-size:12.5px;
-    padding:6px 13px;border-radius:99px;box-shadow:0 3px 0 #b87a1c;
-    transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .25s;
+  .bubble{width:240px;max-width:calc(100vw - 36px)}
+  .bubble.rare{width:248px}
+  .fortune-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;pointer-events:auto}
+  .fortune-share,.fortune-x,.fortune-copy{
+    pointer-events:auto;display:inline-flex;align-items:center;gap:5px;
+    font-weight:800;font-size:12.5px;line-height:1.2;padding:7px 12px;border-radius:99px;
+    transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .25s,box-shadow .25s;
   }
-  .fortune-copy:hover,.fortune-copy:active{transform:translateY(-2px) rotate(-.6deg)}
-  .fortune-copy.done{background:#3f9d6e;border-color:#2e7d55;box-shadow:0 3px 0 #2e7d55}
+  .fortune-share svg,.fortune-x svg,.fortune-copy svg{flex:none}
+  .fortune-share{background:#3f9d6e;border:2px solid #2e7d55;color:#fff;box-shadow:0 3px 0 #2e7d55}
+  .bubble.rare .fortune-share{background:#e8a13c;border-color:#d18f24;box-shadow:0 3px 0 #b87a1c}
+  .fortune-x{background:#3d4a42;border:2px solid #3d4a42;color:#fff;box-shadow:0 3px 0 #27312b;font-size:11.5px;padding:6px 10px}
+  .fortune-copy{background:#fff;border:2px dashed #d9bda6;color:#8a6a4e;box-shadow:none;font-size:11.5px;padding:6px 10px}
+  .fortune-share:hover,.fortune-share:active,.fortune-x:hover,.fortune-x:active,.fortune-copy:hover,.fortune-copy:active{transform:translateY(-2px) rotate(-.6deg)}
+  .fortune-share.done,.fortune-copy.done{background:#3f9d6e;border-color:#2e7d55;color:#fff;box-shadow:0 3px 0 #2e7d55}
+  .fortune-share:focus-visible,.fortune-x:focus-visible,.fortune-copy:focus-visible{outline:3px dashed #e07856;outline-offset:2px}
   #pawRain{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:40}
   #pawRain .rain-paw{position:absolute;top:-44px;opacity:0;animation:pawFall linear forwards}
   @keyframes pawFall{
@@ -349,7 +357,8 @@
   @media (max-width:430px){
     .thumb{width:70px;height:56px;border-radius:12px}
     .card-inner{padding-right:15px}
-    .bubble.rare{max-width:214px}
+    .bubble{width:234px}
+    .bubble.rare{width:240px;max-width:calc(100vw - 30px)}
   }
   @media (prefers-reduced-motion:reduce){
     #pawRain,#snow{display:none!important}
@@ -686,9 +695,30 @@
     }
   }
 
+  function scheduleBubbleHide(ms){
+    window.clearTimeout(bubbleTimer);
+    bubbleTimer = window.setTimeout(function(){
+      if (bubble.contains(document.activeElement)) document.activeElement.blur();
+      bubble.classList.remove("show");
+    }, ms);
+  }
+
   if (catBtn && bubble) {
+    /* keep the bubble up while the user is aiming at / tabbing through its buttons */
+    bubble.addEventListener("pointerenter", function(){ window.clearTimeout(bubbleTimer); });
+    bubble.addEventListener("pointerleave", function(){
+      if (bubble.classList.contains("show")) scheduleBubbleHide(3200);
+    });
+    bubble.addEventListener("focusin", function(){ window.clearTimeout(bubbleTimer); });
+    bubble.addEventListener("focusout", function(){
+      if (bubble.classList.contains("show") && !bubble.contains(document.activeElement)) scheduleBubbleHide(3200);
+    });
+
     catBtn.addEventListener("click", function(){
-      var rare = params.get("fortune") === "daikichi" || Math.random() < 0.14;
+      var forcedFortune = params.get("fortune");
+      var rare = forcedFortune === "daikichi" ? true
+        : forcedFortune === "normal" ? false
+        : Math.random() < 0.14;
       var pool = rare ? rareFortunes : fortunes;
       var fortune = pool[Math.floor(Math.random() * pool.length)];
       var key = fortune.rank + fortune.text;
@@ -713,30 +743,85 @@
       bubble.appendChild(document.createElement("br"));
       bubble.appendChild(rank);
       bubble.appendChild(text);
-      if (rare) {
-        var copyBtnEl = document.createElement("button");
-        copyBtnEl.type = "button";
-        copyBtnEl.className = "fortune-copy";
-        copyBtnEl.textContent = "結果をコピー";
-        copyBtnEl.addEventListener("click", function(ev){
-          ev.stopPropagation();
-          copyText("猫占いで大吉が出た🐾 作っているもの｜まとめリンク " + PAGE_URL, function(ok){
-            copyBtnEl.textContent = ok ? "コピーしました！" : PAGE_URL;
-            copyBtnEl.classList.toggle("done", ok);
-            window.clearTimeout(bubbleTimer);
-            bubbleTimer = window.setTimeout(function(){ bubble.classList.remove("show"); }, 4200);
-          });
+      /* share actions for every result: native share sheet first, X + copy alongside */
+      var rankClean = fortune.rank.replace(/[!！]$/, "");
+      var shareText = (rare ? "猫占いで大吉が出た🐾" : "猫占いは" + rankClean + "でした🐾")
+        + "\n" + fortune.text;
+      var shareFullText = shareText + "\n" + PAGE_URL;
+
+      var actions = document.createElement("span");
+      actions.className = "fortune-actions";
+
+      var shareBtnEl = document.createElement("button");
+      shareBtnEl.type = "button";
+      shareBtnEl.className = "fortune-share";
+      shareBtnEl.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.3 10.8 15.2 6.7M8.3 13.2l6.9 4.1"/></svg><span>結果をシェア</span>';
+      var shareLabel = shareBtnEl.querySelector("span");
+      function fallbackCopyToShareBtn(){
+        copyText(shareFullText, function(ok){
+          shareLabel.textContent = ok ? "コピーしました！" : PAGE_URL;
+          shareBtnEl.classList.toggle("done", ok);
+          scheduleBubbleHide(4200);
         });
-        bubble.appendChild(copyBtnEl);
       }
+      shareBtnEl.addEventListener("click", function(ev){
+        ev.stopPropagation();
+        window.clearTimeout(bubbleTimer);
+        if (navigator.share) {
+          navigator.share({
+            title: "猫占い｜作っているもの",
+            text: shareText,
+            url: PAGE_URL
+          }).then(function(){
+            scheduleBubbleHide(3000);
+          }).catch(function(err){
+            if (err && err.name === "AbortError") {
+              /* user closed the share sheet: no error, no auto-copy */
+              scheduleBubbleHide(5000);
+              return;
+            }
+            fallbackCopyToShareBtn();
+          });
+        } else {
+          fallbackCopyToShareBtn();
+        }
+      });
+      actions.appendChild(shareBtnEl);
+
+      var xLink = document.createElement("a");
+      xLink.className = "fortune-x";
+      xLink.href = "https://x.com/intent/post?text=" + encodeURIComponent(shareFullText);
+      xLink.target = "_blank";
+      xLink.rel = "noopener noreferrer";
+      xLink.setAttribute("aria-label", "猫占いの結果をXでシェア（新しいタブ）");
+      xLink.innerHTML = '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.9 3H21l-6.8 7.8L22.2 21h-6.3l-4.9-6.4L5.4 21H2.2l7.3-8.3L2.4 3h6.4l4.4 5.9L17.9 3zm-1.1 16.1h1.7L7.6 4.8H5.8l11 14.3z"/></svg><span>Xでシェア</span>';
+      xLink.addEventListener("click", function(ev){ ev.stopPropagation(); });
+      actions.appendChild(xLink);
+
+      var copyBtnEl = document.createElement("button");
+      copyBtnEl.type = "button";
+      copyBtnEl.className = "fortune-copy";
+      copyBtnEl.setAttribute("aria-label", "猫占いの結果をコピー");
+      copyBtnEl.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5.5 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v.5"/></svg><span>コピー</span>';
+      var copyLabelEl = copyBtnEl.querySelector("span");
+      copyBtnEl.addEventListener("click", function(ev){
+        ev.stopPropagation();
+        copyText(shareFullText, function(ok){
+          copyLabelEl.textContent = ok ? "コピーしました！" : PAGE_URL;
+          copyBtnEl.classList.toggle("done", ok);
+          scheduleBubbleHide(4200);
+        });
+      });
+      actions.appendChild(copyBtnEl);
+      bubble.appendChild(actions);
+
       bubble.classList.toggle("rare", rare);
       bubble.classList.remove("show");
       void bubble.offsetWidth;
       bubble.classList.add("show");
       pawBurst();
       if (rare) pawRain();
-      window.clearTimeout(bubbleTimer);
-      bubbleTimer = window.setTimeout(function(){ bubble.classList.remove("show"); }, rare ? 8000 : 3600);
+      scheduleBubbleHide(rare ? 10000 : 8000);
     });
   }
 
