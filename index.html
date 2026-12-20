@@ -87,7 +87,7 @@
   @keyframes twitch{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(-9deg)}94%{transform:rotate(4deg)}}
   button.cat-wrap{background:none;border:0;padding:0;display:block}
   button.cat-wrap:active{scale:.96}
-  .cat-hint{position:absolute;right:2px;top:118px;font-size:10.5px;font-weight:800;color:#b39a72;letter-spacing:.08em;pointer-events:none;animation:hintbob 2.6s ease-in-out infinite}
+  .cat-hint{position:absolute;right:2px;top:118px;font-size:10.5px;font-weight:800;color:#b39a72;letter-spacing:.04em;white-space:nowrap;pointer-events:none;animation:hintbob 2.6s ease-in-out infinite}
   @keyframes hintbob{0%,100%{transform:translateY(0);opacity:.75}50%{transform:translateY(-3px);opacity:1}}
   .bubble{
     position:absolute;right:-2px;top:122px;z-index:6;max-width:224px;pointer-events:none;
@@ -102,6 +102,8 @@
   .bubble.rare .fortune-label{color:#a96f14;background:#fff0d2;border-color:#e8c98a}
   .bubble .fortune-rank{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:15px}
   .bubble .fortune-text{display:block}
+  .bubble .fortune-note{display:block;margin-top:6px;font-size:11.5px;font-weight:800;color:#a98a6b;letter-spacing:.02em}
+  .bubble.rare .fortune-note{color:#b87a1c}
   .burst{position:absolute;right:0;top:0;width:122px;height:120px;pointer-events:none;z-index:5}
   .burst .bp{position:absolute;left:50%;top:42%;opacity:0;animation:burstfly .95s cubic-bezier(.22,1,.36,1) forwards}
   @keyframes burstfly{
@@ -395,7 +397,7 @@
     <p class="intro">大学生しながら個人開発してます！<br>あれこれ自分のアイデアをそのまま形にしてます<br>気になるものからどうぞ！</p>
     <p class="season-greeting" id="seasonGreeting" role="status"></p>
 
-    <button type="button" class="cat-wrap" id="catBtn" aria-label="猫をタップすると猫占いが出ます">
+    <button type="button" class="cat-wrap" id="catBtn" aria-label="猫をタップすると猫占いが出ます（1日3回まで）">
       <svg class="cat" viewBox="0 0 120 118" width="100%" aria-hidden="true">
         <defs>
           <pattern id="check" width="14" height="14" patternUnits="userSpaceOnUse">
@@ -455,7 +457,7 @@
         </g>
       </svg>
     </button>
-    <span class="cat-hint" aria-hidden="true">猫占い・タップ</span>
+    <span class="cat-hint" aria-hidden="true">猫占いは1日3回まで</span>
     <div class="burst" id="burst" aria-hidden="true"></div>
     <div class="bubble" id="bubble" role="status" aria-live="polite"></div>
   </header>
@@ -653,14 +655,15 @@
   var pawSVG = '<svg width="22" height="21" viewBox="0 0 40 38" fill="currentColor"><ellipse cx="20" cy="26" rx="10" ry="8"/><ellipse cx="6" cy="16" rx="4.4" ry="6"/><ellipse cx="14" cy="9" rx="4.6" ry="6.4"/><ellipse cx="24" cy="8" rx="4.6" ry="6.4"/><ellipse cx="33" cy="14" rx="4.4" ry="6"/></svg>';
   var pawColors = ["#e07856", "#57b67f", "#e8a13c", "#f5a8c0", "#6d9bd8", "#9478cc"];
 
-  function pawBurst(){
+  function pawBurst(count){
     if (reduced || !burst) return;
+    var n = count || 8;
     burst.innerHTML = "";
-    for (var i = 0; i < 8; i++) {
+    for (var i = 0; i < n; i++) {
       var el = document.createElement("span");
       el.className = "bp";
       el.innerHTML = pawSVG;
-      var ang = (Math.PI * 2 * i) / 8 + (Math.random() - 0.5) * 0.7;
+      var ang = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.7;
       var dist = 52 + Math.random() * 42;
       el.style.setProperty("--dx", Math.round(Math.cos(ang) * dist) + "px");
       el.style.setProperty("--dy", Math.round(Math.sin(ang) * dist - 14) + "px");
@@ -714,21 +717,83 @@
       if (bubble.classList.contains("show") && !bubble.contains(document.activeElement)) scheduleBubbleHide(3200);
     });
 
+    /* 猫占いは1人1日3回まで。回数と最後の結果を端末に保存し、
+       翌日（端末の暦日）になるとリセットされる。
+       保存できない環境では制限なしで毎回引ける（従来どおり）。 */
+    var FORTUNE_KEY = "neko-fortune-v1";
+    var storageBroken = false;
+    function todayKey(){
+      var n = new Date();
+      function pad(x){ return (x < 10 ? "0" : "") + x; }
+      return n.getFullYear() + "-" + pad(n.getMonth() + 1) + "-" + pad(n.getDate());
+    }
+    function freshDaily(){ return { date: todayKey(), count: 0, last: null }; }
+    function readDaily(){
+      if (storageBroken) return null;
+      try {
+        var raw = window.localStorage.getItem(FORTUNE_KEY);
+        if (!raw) return freshDaily();
+        var s = JSON.parse(raw);
+        if (!s || s.date !== todayKey() || typeof s.count !== "number") return freshDaily();
+        var last = null;
+        if (s.last && typeof s.last.rank === "string" && typeof s.last.text === "string") {
+          last = { rank: s.last.rank, text: s.last.text, rare: !!s.last.rare };
+        }
+        var count = Math.max(0, Math.min(3, Math.floor(s.count)));
+        if (count >= 3 && !last) return freshDaily();
+        return { date: s.date, count: count, last: last };
+      } catch (e) {
+        storageBroken = true;
+        return null;
+      }
+    }
+    function saveDaily(state){
+      try {
+        window.localStorage.setItem(FORTUNE_KEY, JSON.stringify(state));
+        return true;
+      } catch (e) {
+        storageBroken = true;
+        return false;
+      }
+    }
+
     catBtn.addEventListener("click", function(){
       var forcedFortune = params.get("fortune");
-      var rare = forcedFortune === "daikichi" ? true
-        : forcedFortune === "normal" ? false
-        : Math.random() < 0.14;
-      var pool = rare ? rareFortunes : fortunes;
-      var fortune = pool[Math.floor(Math.random() * pool.length)];
-      var key = fortune.rank + fortune.text;
-      if (pool.length > 1) {
-        while (key === lastFortune) {
-          fortune = pool[Math.floor(Math.random() * pool.length)];
-          key = fortune.rank + fortune.text;
+      var isOverride = forcedFortune === "daikichi" || forcedFortune === "normal";
+      /* テスト用overrideは回数を消費せず、保存済みの結果も上書きしない */
+      var daily = isOverride ? null : readDaily();
+      var isReplay = !!(daily && daily.count >= 3 && daily.last);
+      var fortune, rare, noteText = "";
+      if (isReplay) {
+        fortune = daily.last;
+        rare = !!daily.last.rare;
+        noteText = "今日の占いは3回引いたよ🐾 また明日";
+      } else {
+        rare = forcedFortune === "daikichi" ? true
+          : forcedFortune === "normal" ? false
+          : Math.random() < 0.14;
+        var pool = rare ? rareFortunes : fortunes;
+        fortune = pool[Math.floor(Math.random() * pool.length)];
+        var avoidKey = (daily && daily.last)
+          ? daily.last.rank + daily.last.text : lastFortune;
+        if (pool.length > 1) {
+          var guard = 0;
+          while (fortune.rank + fortune.text === avoidKey && guard < 20) {
+            fortune = pool[Math.floor(Math.random() * pool.length)];
+            guard++;
+          }
+        }
+        if (daily) {
+          daily.count += 1;
+          daily.last = { rank: fortune.rank, text: fortune.text, rare: rare };
+          if (saveDaily(daily)) {
+            noteText = daily.count === 1 ? "あと2回引けるよ"
+              : daily.count === 2 ? "あと1回引けるよ"
+              : "今日はここまで🐾 また明日";
+          }
         }
       }
-      lastFortune = key;
+      lastFortune = fortune.rank + fortune.text;
       bubble.innerHTML = "";
       var label = document.createElement("span");
       label.className = "fortune-label";
@@ -743,6 +808,12 @@
       bubble.appendChild(document.createElement("br"));
       bubble.appendChild(rank);
       bubble.appendChild(text);
+      if (noteText) {
+        var note = document.createElement("span");
+        note.className = "fortune-note";
+        note.textContent = noteText;
+        bubble.appendChild(note);
+      }
       /* share actions for every result: native share sheet first, X + copy alongside */
       var rankClean = fortune.rank.replace(/[!！]$/, "");
       var shareText = (rare ? "猫占いで大吉が出た🐾" : "猫占いは" + rankClean + "でした🐾")
@@ -819,8 +890,9 @@
       bubble.classList.remove("show");
       void bubble.offsetWidth;
       bubble.classList.add("show");
-      pawBurst();
-      if (rare) pawRain();
+      pawBurst(isReplay ? 4 : 8);
+      /* 大吉の肉球シャワーは実際に引いたときだけ（再表示では出さない） */
+      if (rare && !isReplay) pawRain();
       scheduleBubbleHide(rare ? 10000 : 8000);
     });
   }
